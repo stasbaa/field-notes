@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="Field Notes is a small record of things I learn and make, including Paper Orbit, a hand-drawn meteor dodging game.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Field Notes - Things I Make">
+  <meta property="og:description" content="A small record of things I learn and make, one day at a time.">
+  <title>Field Notes - Things I Make</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+    :root{font-family:'Space Grotesk',sans-serif;color:#171717;background:#f5f4ef;font-synthesis:none}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#fff 0,#f8f7f2 54%,#eeede7 100%);min-height:100vh}.wrap{width:min(1080px,calc(100% - 40px));margin:auto}.mono{font:11px 'DM Mono',monospace;letter-spacing:.13em;text-transform:uppercase;color:#777}.top{padding:42px 0 30px;border-bottom:1px solid #d5d3cb;display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{display:flex;gap:14px;align-items:center}.mark{width:42px;height:42px;border:1px solid #777;border-radius:50%;display:grid;place-items:center;font-size:20px;transform:rotate(-25deg)}h1{font-size:clamp(28px,5vw,44px);line-height:1;margin:0;letter-spacing:-.06em;font-weight:600}.subtitle{margin-top:8px;color:#777;font-size:14px}.top-actions{display:flex;align-items:center;gap:20px}.date{white-space:nowrap}.catalog{position:relative}.catalog-button{border:1px solid #aaa9a1;border-radius:2px;background:#fbfaf6;color:#222;padding:11px 13px;font:10px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}.catalog-button:hover,.catalog-button[aria-expanded=true]{background:#171717;color:#fff}.catalog-panel{position:absolute;z-index:5;right:0;top:calc(100% + 10px);width:270px;padding:10px 15px;border:1px solid #aaa9a1;border-radius:3px;background:#fbfaf6;box-shadow:5px 5px 0 #2222}.catalog-panel[hidden]{display:none}.catalog-panel details{border-bottom:1px solid #e0ded7}.catalog-panel details:last-child{border-bottom:0}.catalog-panel summary{list-style:none;padding:12px 0;cursor:pointer;font-size:14px;font-weight:600;display:flex;justify-content:space-between}.catalog-panel summary::-webkit-details-marker{display:none}.catalog-panel summary:after{content:'+';font:16px 'DM Mono',monospace;color:#777}.catalog-panel details[open] summary:after{content:'-';color:#222}.catalog-items{list-style:none;margin:0;padding:0 0 12px}.catalog-items a{display:block;padding:7px 0;color:#555;text-decoration:none;font-size:13px}.catalog-items a:hover{text-decoration:underline;color:#111}.catalog-empty{font-size:12px;color:#888;padding:0 0 12px;margin:0}.intro{padding:32px 0 26px;max-width:680px}.intro p{font-size:17px;line-height:1.6;color:#555;margin:0}.layout{padding-bottom:60px}.section-head{display:flex;justify-content:space-between;align-items:baseline;margin:10px 0 18px}.section-head h2{font-size:18px;margin:0;letter-spacing:-.02em}.timeline{border-left:1px solid #bdbbb3;margin-left:7px;padding:0 0 4px 24px;max-width:900px}.entry{position:relative;padding:0 0 25px}.entry:before{content:'';position:absolute;left:-29px;top:5px;width:9px;height:9px;background:#f5f4ef;border:1.5px solid #222;border-radius:50%}.entry time{font:10px 'DM Mono',monospace;color:#777;letter-spacing:.1em;text-transform:uppercase}.entry h3{margin:7px 0 6px;font-size:16px}.entry p{margin:0;color:#666;font-size:14px;line-height:1.55}.tag{display:inline-block;margin-top:10px;padding:4px 7px;border:1px solid #d1cfc7;border-radius:2px;color:#68675f;font:9px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase}.game-section{margin-top:30px;scroll-margin-top:20px}.game-frame{height:clamp(410px,65vw,700px);border:1px solid #aaa9a1;border-radius:4px;overflow:hidden;background:#fbfaf6;box-shadow:0 15px 40px #2221}.game-frame iframe{width:100%;height:100%;border:0}.game-caption{display:flex;justify-content:space-between;gap:20px;align-items:baseline;margin:0 2px 12px}.game-caption h2{font-size:18px;margin:0}.game-caption a{color:#555;font:10px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase}footer{border-top:1px solid #d5d3cb;padding:18px 0 28px;color:#777;font:10px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between;gap:12px}@media(max-width:720px){.top{padding-top:28px;align-items:flex-start}.top-actions{align-items:flex-end;flex-direction:column-reverse;gap:10px}.date{font-size:9px}.catalog-panel{width:min(270px,calc(100vw - 40px))}.game-frame{height:490px}.intro{padding-top:25px}.wrap{width:min(100% - 28px,600px)}footer{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="brand"><div class="mark" aria-hidden="true">✳</div><div><h1>Field Notes</h1><div class="subtitle">A small record of things I learn and make.</div></div></div>
+      <div class="top-actions">
+        <div class="catalog">
+          <button class="catalog-button" id="catalog-toggle" type="button" aria-expanded="false" aria-controls="catalog-panel">Explore <span aria-hidden="true">⌄</span></button>
+          <nav class="catalog-panel" id="catalog-panel" aria-label="Creations catalog" hidden>
+            <details open><summary>Games</summary><ul class="catalog-items"><li><a href="#paper-orbit">Paper Orbit - Planet Run</a></li></ul></details>
+            <details><summary>Creations</summary><p class="catalog-empty">More projects will appear here.</p></details>
+            <details><summary>Art</summary><p class="catalog-empty">No art projects yet.</p></details>
+            <details><summary>Music</summary><p class="catalog-empty">No music projects yet.</p></details>
+          </nav>
+        </div>
+        <div class="mono" id="today"></div>
+      </div>
+    </header>
+    <section class="intro"><p>One day at a time: notes from the learning process, little experiments, and the games that come out of them.</p></section>
+    <div class="layout">
+      <section aria-labelledby="timeline-title">
+        <div class="section-head"><h2 id="timeline-title">Learning timeline</h2></div>
+        <div class="timeline">
+          <article class="entry"><time datetime="2026-12-16">December 16, 2026 - Day 03</time><h3>Connecting Field Notes to GitHub</h3><p>I created a public GitHub repository for Field Notes and connected it to this workspace. I learned that GitHub stores the project files, while a hosting service makes the site available on the web. Next, I can put the site files in the repository and turn on hosting.</p><span class="tag">Web - Sharing</span></article>
+          <article class="entry"><time datetime="2026-12-16">December 16, 2026 - Day 02</time><h3>Preparing the site for sharing</h3><p>I added page descriptions for search and link previews, and removed the game’s setting that blocked pinch zoom. I learned that small metadata and accessibility details matter before sharing a static site. Next, I can choose a host and add its public URL if needed.</p><span class="tag">Web - Publishing</span></article>
+          <article class="entry"><time datetime="2026-12-16">December 16, 2026 - Day 01</time><h3>Making a home for projects and progress</h3><p>I set up a home for my experiments and embedded Paper Orbit in the page. I learned that the progress log can be a simple part of the site that the project agent updates as we work. I removed the manual entry form, added instructions for recording real milestones, and created an expandable catalog for games, creations, art, and music. Next, I can keep building and let the agent add each new work to the right place.</p><span class="tag">Web - First steps</span></article>
+        </div>
+      </section>
+      <section class="game-section" id="paper-orbit" aria-labelledby="game-title">
+        <div class="game-caption"><div><div class="mono">Creation - 01</div><h2 id="game-title">Paper Orbit - Planet Run</h2></div><a href="meteor-game.html" target="_blank" rel="noopener">Open game separately ↗</a></div>
+        <div class="game-frame"><iframe src="meteor-game.html" title="Play Paper Orbit, a meteor dodging game" loading="lazy" allow="fullscreen"></iframe></div>
+      </section>
+    </div>
+    <footer><span>Made as a work in progress</span><span>One page - more projects to come</span></footer>
+  </main>
+  <script>
+    const catalogToggle=document.querySelector('#catalog-toggle');
+    const catalogPanel=document.querySelector('#catalog-panel');
+    document.querySelector('#today').textContent=new Intl.DateTimeFormat('en',{year:'numeric',month:'long',day:'numeric'}).format(new Date());
+    catalogToggle.addEventListener('click',()=>{const isOpen=catalogToggle.getAttribute('aria-expanded')==='true';catalogToggle.setAttribute('aria-expanded',String(!isOpen));catalogPanel.hidden=isOpen});
+    document.addEventListener('click',event=>{if(!event.target.closest('.catalog')){catalogPanel.hidden=true;catalogToggle.setAttribute('aria-expanded','false')}});
+    document.addEventListener('keydown',event=>{if(event.key==='Escape'){catalogPanel.hidden=true;catalogToggle.setAttribute('aria-expanded','false');catalogToggle.focus()}});
+  </script>
+</body>
+</html>
+
