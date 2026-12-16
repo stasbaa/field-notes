@@ -9,3 +9,5 @@ When adding a creation, place it in the matching expandable catalog category in 
 Paper Orbit lives in `meteor-game.html` and is featured on `index.html`. Preserve its game controls and existing layout unless the user asks for changes.
 
 Keep the introduction on one line at desktop widths while allowing it to wrap on small screens. Keep the Explore label and arrow vertically aligned. Size the embedded game frame to the game's content so there is no large blank area above or below the game.
+
+Keep the date within the main content frame. At desktop widths, keep the intro sentence on one line when it fits, then allow it to wrap on narrower screens. Vertically center the Explore arrow beside its label. Avoid a continuous timeline rail running alongside the long creation and details content.
