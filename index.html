@@ -16,6 +16,7 @@
     .catalog-button span{display:block;line-height:1}.day-entry{position:relative;padding:0 0 34px}.day-entry:before{content:'';position:absolute;left:-29px;top:5px;width:9px;height:9px;background:#f5f4ef;border:1.5px solid #222;border-radius:50%}.day-entry>time{font:10px 'DM Mono',monospace;color:#777;letter-spacing:.1em;text-transform:uppercase}.day-creation{margin:14px 0 22px;scroll-margin-top:20px}.game-frame{height:auto}.game-frame iframe{display:block;height:760px}@media(max-width:720px){.game-frame iframe{height:520px}}.day-summary{margin:12px 0 18px;padding:15px 17px;border:1px solid #d5d3cb;background:#fbfaf6}.day-summary .mono{font-size:9px}.day-summary h3{margin:6px 0;font-size:17px}.day-summary p{margin:0;color:#666;font-size:14px;line-height:1.55}.learn-more{margin-top:16px;border-top:1px solid #d5d3cb;border-bottom:1px solid #d5d3cb}.learn-more summary{list-style:none;padding:13px 2px;cursor:pointer;color:#333;font:10px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;display:flex;justify-content:space-between}.learn-more summary::-webkit-details-marker{display:none}.learn-more summary:after{content:'+';font-size:15px;color:#777}.learn-more[open] summary:after{content:'-';color:#222}.update-heading{margin:0 0 10px;color:#777;font:9px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase}.progress-updates{list-style:decimal;padding:0 0 0 29px;margin:0 0 16px 4px;border-left:1px solid #d5d3cb}.progress-updates li{position:relative;padding:0 0 16px 5px}.progress-updates li::marker{font:10px 'DM Mono',monospace;color:#777}.progress-updates li:last-child{padding-bottom:0}.progress-updates li:before{content:none}.progress-updates h4{margin:0 0 4px;font-size:14px;font-weight:600}.progress-updates p{margin:0;color:#666;font-size:13px;line-height:1.5}
 
     .intro{max-width:none}.intro-row{display:flex;justify-content:space-between;align-items:baseline;gap:22px}.intro-row p{flex:1;white-space:nowrap}.date{white-space:nowrap;text-align:right}.catalog-button span{transform:translateY(-2px)}.timeline{border-left:0}@media(max-width:980px){.intro-row{align-items:flex-start;flex-wrap:wrap}.intro-row p{white-space:normal}.date{margin-left:auto}}
+.top-actions{flex-direction:row;align-items:center;gap:14px}.intro-row{display:block}.intro p{white-space:nowrap}.date{white-space:nowrap;text-align:right}.catalog-button span{transform:translateY(-2px)}@media(max-width:980px){.intro p{white-space:normal}}@media(max-width:720px){.top-actions{align-items:center;flex-direction:row;gap:10px}.date{font-size:9px}}
   </style>
 </head>
 <body>
@@ -32,10 +33,10 @@
             <details><summary>Music</summary><p class="catalog-empty">No music projects yet.</p></details>
           </nav>
         </div>
-        
+        <div class="mono date" id="today"></div>
       </div>
     </header>
-    <section class="intro"><div class="intro-row"><p>One day at a time: notes from the learning process, little experiments, and the games that come out of them.</p><div class="mono date" id="today"></div></div></section>
+    <section class="intro"><p>One day at a time: notes from the learning process, little experiments, and the games that come out of them.</p></section>
     <div class="layout">
       <section aria-labelledby="timeline-title">
         <div class="section-head"><h2 id="timeline-title">Learning timeline</h2></div>
