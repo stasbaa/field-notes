@@ -7,3 +7,5 @@ Maintain the Learning timeline in `index.html` as one entry per date. Put the da
 When adding a creation, place it in the matching expandable catalog category in the top navigation: Games, Creations, Art, or Music. Link catalog items to an on-page section or local file. Embed local web projects when practical; otherwise, link to them. Replace a category's empty-state text when its first item is added.
 
 Paper Orbit lives in `meteor-game.html` and is featured on `index.html`. Preserve its game controls and existing layout unless the user asks for changes.
+
+Keep the introduction on one line at desktop widths while allowing it to wrap on small screens. Keep the Explore label and arrow vertically aligned. Size the embedded game frame to the game's content so there is no large blank area above or below the game.
