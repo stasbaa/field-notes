@@ -17,9 +17,12 @@
 
     .intro{max-width:none}.intro-row{display:flex;justify-content:space-between;align-items:baseline;gap:22px}.intro-row p{flex:1;white-space:nowrap}.date{white-space:nowrap;text-align:right}.catalog-button span{transform:translateY(-2px)}.timeline{border-left:0}@media(max-width:980px){.intro-row{align-items:flex-start;flex-wrap:wrap}.intro-row p{white-space:normal}.date{margin-left:auto}}
 .top-actions{flex-direction:row;align-items:center;gap:14px}.intro-row{display:block}.intro p{white-space:nowrap}.date{white-space:nowrap;text-align:right}.catalog-button span{transform:translateY(-2px)}@media(max-width:980px){.intro p{white-space:normal}}@media(max-width:720px){.top-actions{align-items:center;flex-direction:row;gap:10px}.date{font-size:9px}}
+  
+    .pointer-field{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.82}.wrap{position:relative;z-index:1}
   </style>
 </head>
 <body>
+  <canvas class="pointer-field" aria-hidden="true"></canvas>
   <main class="wrap">
     <header class="top">
       <div class="brand"><div class="mark" aria-hidden="true">✳</div><div><h1>Field Notes</h1><div class="subtitle">A small record of things I learn and make.</div></div></div>
@@ -39,6 +42,7 @@
     <div class="layout">
       <section aria-labelledby="timeline-title">
         <div class="timeline">
+          <article class="day-entry"><time datetime="2026-12-18">December 18, 2026 - Day 02</time><section class="day-summary" aria-labelledby="day-summary-title-02"><div class="mono">What I learned today</div><h3 id="day-summary-title-02">A pointer can shape a living background</h3><p>Today I built a wavy dot field that reacts to pointer movement with broad fluid ripples and a subtle center anchored tilt, then settles back to stillness when untouched.</p></section><details class="learn-more"><summary>See detailed progress notes</summary><h4 class="update-heading">Progress updates</h4><ol class="progress-updates"><li><h4>Added an interactive dot field</h4><p>I built a soft, wavy canvas background that follows the pointer, adapts to the screen, and pauses its motion when reduced motion is requested.</p></li><li><h4>Made the waves and ripples more pronounced</h4><p>I increased the rolling wave height and added broader traveling ripples around the pointer, with larger dots and stronger contrast so the movement reads clearly.</p></li><li><h4>Anchored a subtle tilt at the page center</h4><p>I made the dot field lean sideways by a small amount based on the pointer’s position, rotating the pattern around the center so that point stays still.</p></li><li><h4>Made the field settle after pointer movement</h4><p>I changed the animation to start only when the pointer moves. Ripples and the center anchored tilt now fade away until the dot field rests again.</p></li><li><h4>Scaled ripples to pointer movement</h4><p>I lowered the movement threshold and made ripple strength grow with pointer speed, so subtle movement creates a soft wave and faster movement creates a stronger one.</p></li></ol></details></article>
           <article class="day-entry">
             <time datetime="2026-12-16">December 16, 2026 - Day 01</time>
             <section class="game-section day-creation" id="paper-orbit" aria-labelledby="game-title">
@@ -66,6 +70,15 @@
     <footer><span>Made as a work in progress</span><span>One page - more projects to come</span></footer>
   </main>
   <script>
+    const field=document.querySelector('.pointer-field');
+    const ctx=field.getContext('2d');
+    const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+    let width=0,height=0,dpr=1,raf=0,lastMove=null,lastTouch=0,tiltDirection=0;const ripples=[];
+    function resizeField(){dpr=Math.min(devicePixelRatio||1,2);width=innerWidth;height=innerHeight;field.width=width*dpr;field.height=height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);drawField(performance.now())}
+    function drawField(now){cancelAnimationFrame(raf);ctx.clearRect(0,0,width,height);const spacing=24,cols=Math.ceil(width/spacing),rows=Math.ceil(height/spacing),age=now-lastTouch,settle=Math.exp(-age/650),tilt=reducedMotion.matches?0:tiltDirection*settle*.026,cos=Math.cos(tilt),sin=Math.sin(tilt);let active=false;
+      for(let row=0;row<=rows;row++)for(let col=0;col<=cols;col++){const x=col*spacing,y=row*spacing;let py=y,px=x;for(let i=ripples.length-1;i>=0;i--){const ripple=ripples[i],elapsed=now-ripple.time;if(elapsed>1450){ripples.splice(i,1);continue}const dist=Math.hypot(x-ripple.x,y-ripple.y),fade=Math.exp(-elapsed/520)*Math.exp(-dist/520)*ripple.strength,phase=dist*.052-elapsed*.012;py+=Math.sin(phase)*fade*34;px+=Math.cos(phase)*fade*12;if(fade>.006)active=true}const ox=px-width/2,oy=py-height/2,rx=width/2+ox*cos-oy*sin,ry=height/2+ox*sin+oy*cos;ctx.beginPath();ctx.arc(rx,ry,1.25,0,Math.PI*2);ctx.fillStyle=`rgba(43,57,65,${.17+Math.min(.24,settle*.24)})`;ctx.fill()}
+      if(active||settle>.015)raf=requestAnimationFrame(drawField)}
+    addEventListener('resize',resizeField);addEventListener('pointermove',event=>{const now=performance.now(),point={x:event.clientX,y:event.clientY};if(lastMove){const dx=point.x-lastMove.x,dy=point.y-lastMove.y,distance=Math.hypot(dx,dy),elapsed=now-lastTouch;if(distance>2.5&&elapsed>28&&!reducedMotion.matches){const speed=distance/Math.max(elapsed,16),strength=Math.max(.12,Math.min(1,distance/45+speed*.5));ripples.push({...point,time:now,strength});if(ripples.length>12)ripples.shift();tiltDirection=Math.max(-1,Math.min(1,dx/45))*strength;lastTouch=now;drawField(now)}}lastMove=point},{passive:true});reducedMotion.addEventListener?.('change',()=>{ripples.length=0;cancelAnimationFrame(raf);drawField(performance.now())});resizeField();
     const catalogToggle=document.querySelector('#catalog-toggle');
     const catalogPanel=document.querySelector('#catalog-panel');
     document.querySelector('#today').textContent=new Intl.DateTimeFormat('en',{year:'numeric',month:'long',day:'numeric'}).format(new Date());
