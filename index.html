@@ -19,6 +19,7 @@
 .top-actions{flex-direction:row;align-items:center;gap:14px}.intro-row{display:block}.intro p{white-space:nowrap}.date{white-space:nowrap;text-align:right}.catalog-button span{transform:translateY(-2px)}@media(max-width:980px){.intro p{white-space:normal}}@media(max-width:720px){.top-actions{align-items:center;flex-direction:row;gap:10px}.date{font-size:9px}}
   
     .pointer-field{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.82}.wrap{position:relative;z-index:1}
+      #flow-contours .game-frame{height:auto;container-type:inline-size}#flow-contours .game-frame iframe{display:block;width:100%;height:720px}@media(max-width:720px){#flow-contours .game-frame iframe{height:540px}}@supports(height:1cqw){#flow-contours .game-frame iframe{height:calc(56.25cqw + 115px)}}
   </style>
 </head>
 <body>
@@ -31,7 +32,7 @@
           <button class="catalog-button" id="catalog-toggle" type="button" aria-expanded="false" aria-controls="catalog-panel">Explore <span aria-hidden="true">⌄</span></button>
           <nav class="catalog-panel" id="catalog-panel" aria-label="Creations catalog" hidden>
             <details open><summary>Games</summary><ul class="catalog-items"><li><a href="#paper-orbit">Paper Orbit - Planet Run</a></li></ul></details>
-            <details><summary>Creations</summary><p class="catalog-empty">More projects will appear here.</p></details>
+            <details><summary>Creations</summary><ul class="catalog-items"><li><a href="#flow-contours">Motion Field — Line Pair</a></li></ul></details>
             <details><summary>Art</summary><p class="catalog-empty">No art projects yet.</p></details>
             <details><summary>Music</summary><p class="catalog-empty">No music projects yet.</p></details>
           </nav>
@@ -42,7 +43,12 @@
     <div class="layout">
       <section aria-labelledby="timeline-title">
         <div class="timeline">
-          <article class="day-entry"><time datetime="2026-12-18">December 18, 2026 - Day 02</time><section class="day-summary" aria-labelledby="day-summary-title-02"><div class="mono">What I learned today</div><h3 id="day-summary-title-02">A pointer can shape a living background</h3><p>Today I built a wavy dot field that reacts to pointer movement with broad fluid ripples and a subtle center anchored tilt, then settles back to stillness when untouched.</p></section><details class="learn-more"><summary>See detailed progress notes</summary><h4 class="update-heading">Progress updates</h4><ol class="progress-updates"><li><h4>Added an interactive dot field</h4><p>I built a soft, wavy canvas background that follows the pointer, adapts to the screen, and pauses its motion when reduced motion is requested.</p></li><li><h4>Made the waves and ripples more pronounced</h4><p>I increased the rolling wave height and added broader traveling ripples around the pointer, with larger dots and stronger contrast so the movement reads clearly.</p></li><li><h4>Anchored a subtle tilt at the page center</h4><p>I made the dot field lean sideways by a small amount based on the pointer’s position, rotating the pattern around the center so that point stays still.</p></li><li><h4>Made the field settle after pointer movement</h4><p>I changed the animation to start only when the pointer moves. Ripples and the center anchored tilt now fade away until the dot field rests again.</p></li><li><h4>Scaled ripples to pointer movement</h4><p>I lowered the movement threshold and made ripple strength grow with pointer speed, so subtle movement creates a soft wave and faster movement creates a stronger one.</p></li></ol></details></article>
+          <article class="day-entry"><time datetime="2026-12-18">December 18, 2026 - Day 02</time>
+            <section class="game-section day-creation" id="flow-contours" aria-labelledby="flow-contours-title">
+              <div class="game-caption"><div><div class="mono">Creation</div><h2 id="flow-contours-title">Motion Field — Line Pair</h2></div><a href="line-study.html" target="_blank" rel="noopener">Open study separately ↗</a></div>
+              <div class="game-frame"><iframe src="line-study.html" title="Interactive line artwork; click to switch between crossing and flowing forms" loading="lazy" scrolling="no" allow="fullscreen"></iframe></div>
+            </section>
+            <section class="day-summary" aria-labelledby="day-summary-title-02"><div class="mono">What I learned today</div><h3 id="day-summary-title-02">Pointer movement can shape a living field</h3><p>Today I explored how pointer movement can shape visual fields, first through ripples in the page background and then through animated lines. I combined the straight lattice and curved contours in one line piece: pointer movement draws the lines, while a click switches the form.</p></section><details class="learn-more"><summary>See detailed progress notes</summary><h4 class="update-heading">Progress updates</h4><ol class="progress-updates"><li><h4>Combined the line forms into one interactive art piece</h4><p>I combined the straight crossing lattice and the curved Flow Contours into one triangle-free artwork. Moving the pointer draws living lines; clicking the canvas switches between the two forms.</p></li><li><h4>Added an interactive dot field</h4><p>I built a soft, wavy canvas background that follows the pointer, adapts to the screen, and pauses its motion when reduced motion is requested.</p></li><li><h4>Made the waves and ripples more pronounced</h4><p>I increased the rolling wave height and added broader traveling ripples around the pointer, with larger dots and stronger contrast so the movement reads clearly.</p></li><li><h4>Anchored a subtle tilt at the page center</h4><p>I made the dot field lean sideways by a small amount based on the pointer’s position, rotating the pattern around the center so that point stays still.</p></li><li><h4>Made the field settle after pointer movement</h4><p>I changed the animation to start only when the pointer moves. Ripples and the center anchored tilt now fade away until the dot field rests again.</p></li><li><h4>Scaled ripples to pointer movement</h4><p>I lowered the movement threshold and made ripple strength grow with pointer speed, so subtle movement creates a soft wave and faster movement creates a stronger one.</p></li></ol></details></article>
           <article class="day-entry">
             <time datetime="2026-12-16">December 16, 2026 - Day 01</time>
             <section class="game-section day-creation" id="paper-orbit" aria-labelledby="game-title">
@@ -96,4 +102,15 @@
   </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
 
