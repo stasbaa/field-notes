@@ -32,7 +32,7 @@
           <button class="catalog-button" id="catalog-toggle" type="button" aria-expanded="false" aria-controls="catalog-panel">Explore <span aria-hidden="true">⌄</span></button>
           <nav class="catalog-panel" id="catalog-panel" aria-label="Creations catalog" hidden>
             <details open><summary>Games</summary><ul class="catalog-items"><li><a href="#paper-orbit">Paper Orbit - Planet Run</a></li></ul></details>
-            <details><summary>Creations</summary><ul class="catalog-items"><li><a href="#flow-contours">Motion Field — Line Pair</a></li></ul></details>
+            <details><summary>Creations</summary><ul class="catalog-items"><li><a href="#flow-contours">Motion Field — Line Pair</a></li><li><a href="weather-bloom.html">Weather Bloom</a></li></ul></details>
             <details><summary>Art</summary><p class="catalog-empty">No art projects yet.</p></details>
             <details><summary>Music</summary><p class="catalog-empty">No music projects yet.</p></details>
           </nav>
@@ -43,6 +43,14 @@
     <div class="layout">
       <section aria-labelledby="timeline-title">
         <div class="timeline">
+          <article class="day-entry"><time datetime="2026-12-30">December 30, 2026 - Day 03</time>
+            <section class="game-section day-creation" id="weather-bloom" aria-labelledby="weather-bloom-title">
+              <div class="game-caption"><div><div class="mono">Creation</div><h2 id="weather-bloom-title">Weather Bloom</h2></div><a href="weather-bloom.html" target="_blank" rel="noopener">Open artwork separately ↗</a></div>
+              <p>A generative weather portrait that uses local conditions to shape light, wind-carved lines, and drifting rain or snow.</p>
+            </section>
+            <section class="day-summary" aria-labelledby="day-summary-title-03"><div class="mono">What I learned today</div><h3 id="day-summary-title-03">Local weather can become a living artwork</h3><p>Today I made Weather Bloom, a standalone creation that turns the weather around a visitor into an evolving visual scene. I learned how browser location permission and a weather data request can connect a real place to generative art, while keeping the location lookup in the visitor’s browser.</p></section>
+            <details class="learn-more"><summary>See detailed progress notes</summary><h4 class="update-heading">Progress updates</h4><ol class="progress-updates"><li><h4>Built Weather Bloom as a location-aware creation</h4><p>I made a separate artwork page that asks before using the visitor’s location, requests current conditions, and translates cloud cover, temperature, wind, and precipitation into a layered animated scene. I added a place label, weather description, retry messaging, and source attribution, then linked it from the Creations catalog.</p></li></ol></details>
+          </article>
           <article class="day-entry"><time datetime="2026-12-18">December 18, 2026 - Day 02</time>
             <section class="game-section day-creation" id="flow-contours" aria-labelledby="flow-contours-title">
               <div class="game-caption"><div><div class="mono">Creation</div><h2 id="flow-contours-title">Motion Field — Line Pair</h2></div><a href="line-study.html" target="_blank" rel="noopener">Open study separately ↗</a></div>
