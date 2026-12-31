@@ -20,6 +20,28 @@
   
     .pointer-field{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.82}.wrap{position:relative;z-index:1}
       #flow-contours .game-frame{height:auto;container-type:inline-size}#flow-contours .game-frame iframe{display:block;width:100%;height:720px}@media(max-width:720px){#flow-contours .game-frame iframe{height:540px}}@supports(height:1cqw){#flow-contours .game-frame iframe{height:calc(56.25cqw + 115px)}}
+      #weather-bloom .game-frame{height:600px;container-type:inline-size}#weather-bloom .game-frame iframe{display:block;width:100%;height:600px;border:0}@media(max-width:720px){#weather-bloom .game-frame,#weather-bloom .game-frame iframe{height:480px}}
+
+    body[data-theme="dark"]{color:#e5e9ec;background:radial-gradient(ellipse at 50% 0,#303a45 0,#222a32 58%,#1d242b 100%);color-scheme:dark}
+    body[data-theme="dark"] .mono,body[data-theme="dark"] .subtitle,body[data-theme="dark"] .entry time,body[data-theme="dark"] .day-entry>time,body[data-theme="dark"] .update-heading{color:#aab7c0}
+    body[data-theme="dark"] .intro p,body[data-theme="dark"] .entry p,body[data-theme="dark"] .day-summary p,body[data-theme="dark"] .progress-updates p{color:#c3cdd3}
+    body[data-theme="dark"] .mark{border-color:#9dbbc8;color:#d4e4ea}
+    body[data-theme="dark"] .catalog-button,body[data-theme="dark"] .catalog-panel,body[data-theme="dark"] .day-summary{background:#2d3741;color:#e5e9ec;border-color:#53616c}
+    body[data-theme="dark"] .catalog-button:hover,body[data-theme="dark"] .catalog-button[aria-expanded=true]{background:#9dbbc8;color:#1d2730;border-color:#9dbbc8}
+    body[data-theme="dark"] .catalog-panel details,body[data-theme="dark"] .day-summary,body[data-theme="dark"] .learn-more,body[data-theme="dark"] .progress-updates{border-color:#46535e}
+    body[data-theme="dark"] .catalog-panel summary:after,body[data-theme="dark"] .catalog-panel details[open] summary:after,body[data-theme="dark"] .learn-more summary:after,body[data-theme="dark"] .learn-more[open] summary:after{color:#9dbbc8}
+    body[data-theme="dark"] .catalog-items a,body[data-theme="dark"] .catalog-empty{color:#c3cdd3}
+    body[data-theme="dark"] .catalog-items a:hover{color:#fff}
+    body[data-theme="dark"] .tag{border-color:#53616c;color:#c3cdd3}
+    body[data-theme="dark"] .game-frame{background:#2d3741;border-color:#53616c}
+    body[data-theme="dark"] footer{border-color:#46535e;color:#aab7c0}
+    body[data-theme="dark"] .pointer-field{opacity:.42;filter:brightness(2.4) saturate(.55)}
+    .theme-toggle{border:1px solid #222a32;border-radius:2px;background:#222a32;color:#e5e9ec;padding:11px 13px;font:10px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+    .theme-toggle:hover{background:#303a45;border-color:#303a45}
+    body[data-theme="dark"] .theme-toggle{background:#e5e9ec;border-color:#e5e9ec;color:#222}
+    body[data-theme="dark"] .theme-toggle:hover{background:#fff;border-color:#fff;color:#1d2730}
+    .theme-toggle:focus-visible,.catalog-button:focus-visible{outline:2px solid #9dbbc8;outline-offset:3px}
+    @media(max-width:720px){.top-actions{flex-wrap:wrap;justify-content:flex-end}.theme-toggle,.catalog-button{padding:9px 10px}}
   </style>
 </head>
 <body>
@@ -28,6 +50,7 @@
     <header class="top">
       <div class="brand"><div class="mark" aria-hidden="true">✳</div><div><h1>Field Notes</h1><div class="subtitle">A small record of things I learn and make.</div></div></div>
       <div class="top-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">Dark mode</button>
         <div class="catalog">
           <button class="catalog-button" id="catalog-toggle" type="button" aria-expanded="false" aria-controls="catalog-panel">Explore <span aria-hidden="true">⌄</span></button>
           <nav class="catalog-panel" id="catalog-panel" aria-label="Creations catalog" hidden>
@@ -46,10 +69,10 @@
           <article class="day-entry"><time datetime="2026-12-30">December 30, 2026 - Day 03</time>
             <section class="game-section day-creation" id="weather-bloom" aria-labelledby="weather-bloom-title">
               <div class="game-caption"><div><div class="mono">Creation</div><h2 id="weather-bloom-title">Weather Bloom</h2></div><a href="weather-bloom.html" target="_blank" rel="noopener">Open artwork separately ↗</a></div>
-              <p>A generative weather portrait that uses local conditions to shape light, wind-carved lines, and drifting rain or snow.</p>
+              <div class="game-frame"><iframe src="weather-bloom.html?embed=1" title="Weather Bloom generative local weather artwork" loading="lazy" allow="geolocation; fullscreen"></iframe></div>
             </section>
-            <section class="day-summary" aria-labelledby="day-summary-title-03"><div class="mono">What I learned today</div><h3 id="day-summary-title-03">Local weather can become a living artwork</h3><p>Today I made Weather Bloom, a standalone creation that turns the weather around a visitor into an evolving visual scene. I learned how browser location permission and a weather data request can connect a real place to generative art, while keeping the location lookup in the visitor’s browser.</p></section>
-            <details class="learn-more"><summary>See detailed progress notes</summary><h4 class="update-heading">Progress updates</h4><ol class="progress-updates"><li><h4>Built Weather Bloom as a location-aware creation</h4><p>I made a separate artwork page that asks before using the visitor’s location, requests current conditions, and translates cloud cover, temperature, wind, and precipitation into a layered animated scene. I added a place label, weather description, retry messaging, and source attribution, then linked it from the Creations catalog.</p></li></ol></details>
+            <section class="day-summary" aria-labelledby="day-summary-title-03"><div class="mono">What I learned today</div><h3 id="day-summary-title-03">Local weather can become a living artwork</h3><p>Today I made Weather Bloom, a location-aware generative artwork, and brought it into the homepage as an embedded creation with a separate page of its own. I learned how browser location permission and current weather data can shape an evolving visual scene, while keeping the location lookup in the visitor’s browser.</p></section>
+            <details class="learn-more"><summary>See detailed progress notes</summary><h4 class="update-heading">Progress updates</h4><ol class="progress-updates"><li><h4>Embedded Weather Bloom in the homepage</h4><p>I added the interactive artwork to its daily creation entry, delegated geolocation access to the same-origin frame, and kept a link to open the full artwork page separately.</p></li><li><h4>Built Weather Bloom as a location-aware creation</h4><p>I made a separate artwork page that asks before using the visitor’s location, requests current conditions, and translates cloud cover, temperature, wind, and precipitation into a layered animated scene. I added a place label, weather description, retry messaging, and source attribution, then linked it from the Creations catalog.</p></li></ol></details>
           </article>
           <article class="day-entry"><time datetime="2026-12-18">December 18, 2026 - Day 02</time>
             <section class="game-section day-creation" id="flow-contours" aria-labelledby="flow-contours-title">
@@ -95,10 +118,32 @@
     addEventListener('resize',resizeField);addEventListener('pointermove',event=>{const now=performance.now(),point={x:event.clientX,y:event.clientY};if(lastMove){const dx=point.x-lastMove.x,dy=point.y-lastMove.y,distance=Math.hypot(dx,dy),elapsed=now-lastTouch;if(distance>2.5&&elapsed>28&&!reducedMotion.matches){const speed=distance/Math.max(elapsed,16),strength=Math.max(.12,Math.min(1,distance/45+speed*.5));ripples.push({...point,time:now,strength});if(ripples.length>12)ripples.shift();tiltDirection=Math.max(-1,Math.min(1,dx/45))*strength;lastTouch=now;drawField(now)}}lastMove=point},{passive:true});reducedMotion.addEventListener?.('change',()=>{ripples.length=0;cancelAnimationFrame(raf);drawField(performance.now())});resizeField();
     const catalogToggle=document.querySelector('#catalog-toggle');
     const catalogPanel=document.querySelector('#catalog-panel');
+    const themeToggle=document.querySelector('#theme-toggle');
+    const themeColor=document.querySelector('meta[name="theme-color"]');
+    function setTheme(theme){const isDark=theme==='dark';document.body.dataset.theme=isDark?'dark':'light';themeToggle.setAttribute('aria-pressed',String(isDark));themeToggle.setAttribute('aria-label',`Switch to ${isDark?'light':'dark'} mode`);themeToggle.textContent=isDark?'Light mode':'Dark mode';themeColor.content=isDark?'#222a32':'#f5f4ef'}
+    let savedTheme=null;try{savedTheme=localStorage.getItem('field-notes-theme')}catch{}
+    setTheme(savedTheme==='dark'?'dark':'light');
+    themeToggle.addEventListener('click',()=>{const next=document.body.dataset.theme==='dark'?'light':'dark';setTheme(next);try{localStorage.setItem('field-notes-theme',next)}catch{}});
     document.querySelector('#today').textContent=new Intl.DateTimeFormat('en',{year:'numeric',month:'long',day:'numeric'}).format(new Date());
     catalogToggle.addEventListener('click',()=>{const isOpen=catalogToggle.getAttribute('aria-expanded')==='true';catalogToggle.setAttribute('aria-expanded',String(!isOpen));catalogPanel.hidden=isOpen});
     document.addEventListener('click',event=>{if(!event.target.closest('.catalog')){catalogPanel.hidden=true;catalogToggle.setAttribute('aria-expanded','false')}});
     document.addEventListener('keydown',event=>{if(event.key==='Escape'){catalogPanel.hidden=true;catalogToggle.setAttribute('aria-expanded','false');catalogToggle.focus()}});
+    const weatherBloomFrame=document.querySelector('#weather-bloom iframe');
+    addEventListener('message',event=>{
+      if(event.source!==weatherBloomFrame?.contentWindow||event.data?.type!=='weather-bloom:request-location')return;
+      const reply=data=>weatherBloomFrame.contentWindow?.postMessage({type:'weather-bloom:location-result',latitude:data?.latitude,longitude:data?.longitude,error:data?.error},'*');
+
+      if(!navigator.geolocation){reply({error:'Location is unavailable in this browser.'});return}
+      navigator.geolocation.getCurrentPosition(
+        position=>{
+          const latitude=Number(position.coords?.latitude),longitude=Number(position.coords?.longitude);
+          if(!Number.isFinite(latitude)||!Number.isFinite(longitude)){reply({error:'The browser did not return usable coordinates. Please try again.'});return}
+          reply({latitude,longitude});
+        },
+        error=>reply({error:error.code===1?'Location permission was declined. Allow it in your browser settings, then try again.':'Could not access location. Please try again.'}),
+        {enableHighAccuracy:false,timeout:12000,maximumAge:600000}
+      );
+    });
     const paperOrbitFrame=document.querySelector('#paper-orbit iframe');
     paperOrbitFrame.addEventListener('load',()=>{
       const game=paperOrbitFrame.contentDocument?.querySelector('.game');
@@ -110,6 +155,7 @@
   </script>
 </body>
 </html>
+
 
 
 
